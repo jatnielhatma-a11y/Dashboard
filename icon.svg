@@ -1,0 +1,111 @@
+import { useState } from "react";
+import {
+  Activity,
+  BarChart3,
+  Briefcase,
+  CalendarDays,
+  Clock,
+  CloudSun,
+  Mail,
+  Plane,
+  RefreshCcw,
+  ShieldAlert,
+  Train
+} from "lucide-react";
+import { Card } from "../components/Card";
+import { MetricCard } from "../components/MetricCard";
+import { RiskSimulator } from "../components/RiskSimulator";
+import { RosterTable } from "../components/RosterTable";
+import { Timeline } from "../components/Timeline";
+import { mockRoster } from "../data/mockRoster";
+import { rosterCodes } from "../data/rosterCodes";
+import { defaultOutboundTimeline, defaultReturnTimeline } from "../lib/commute";
+
+export function Dashboard() {
+  const [selectedCode, setSelectedCode] = useState("360H");
+  const nextDuty = mockRoster.find((item) => item.status === "work") ?? mockRoster[0];
+
+  return (
+    <main className="app">
+      <header className="hero">
+        <div>
+          <p className="eyebrow">Emma OCC v3.0</p>
+          <h1>Personal Operations Control Center</h1>
+          <p className="subtitle">Roster · Commute · Risk · Email · Weather · Analytics</p>
+        </div>
+        <div className="risk-pill green">
+          <ShieldAlert size={18} />
+          <span>GREEN</span>
+        </div>
+      </header>
+
+      <section className="grid">
+        <MetricCard title="Today" value="Late Shift" detail="15:00–23:05 · 360H · Oost Mcn" icon={<CalendarDays size={18} />} />
+        <MetricCard title="Next Duty" value={nextDuty.type} detail={`${nextDuty.date} · ${nextDuty.time} · ${nextDuty.code}`} icon={<Briefcase size={18} />} />
+        <MetricCard title="Leave Home" value="~13:05" detail="Target arrival buffer: 10–15 minutes" icon={<Clock size={18} />} />
+        <MetricCard title="Route" value="Direct preferred" detail="Almere Centrum → Utrecht Centraal" icon={<Train size={18} />} />
+
+        <Card title="Outbound Commute Timeline" icon={<Train size={18} />} wide>
+          <Timeline items={defaultOutboundTimeline} />
+          <div className="actions">
+            <a href="https://www.ns.nl/reisplanner/#/?vertrek=Almere%20Centrum&aankomst=Utrecht%20Centraal" target="_blank">Open NS Planner</a>
+            <a href="https://www.ns.nl/reisinformatie/actuele-situatie-op-het-spoor/" target="_blank">NS Disruptions</a>
+          </div>
+        </Card>
+
+        <Card title="Risk Simulator" icon={<Activity size={18} />}>
+          <RiskSimulator />
+        </Card>
+
+        <Card title="Roster Snapshot" icon={<CalendarDays size={18} />} wide>
+          <RosterTable items={mockRoster} onSelectCode={setSelectedCode} />
+        </Card>
+
+        <Card title="Roster Code Reference" icon={<BarChart3 size={18} />}>
+          <h2>{selectedCode}</h2>
+          <p>{rosterCodes[selectedCode]}</p>
+          <select value={selectedCode} onChange={(e) => setSelectedCode(e.target.value)}>
+            {Object.keys(rosterCodes).map((code) => (
+              <option key={code} value={code}>{code}</option>
+            ))}
+          </select>
+        </Card>
+
+        <Card title="Return Trip Outlook" icon={<Train size={18} />}>
+          <Timeline items={defaultReturnTimeline} />
+        </Card>
+
+        <Card title="Email Action Center" icon={<Mail size={18} />}>
+          <h2>No urgent blocker</h2>
+          <p>Latest known job alerts are not commute-critical.</p>
+          <a className="inline-link" href="https://mail.google.com/" target="_blank">Open Gmail</a>
+        </Card>
+
+        <Card title="Weather Impact" icon={<CloudSun size={18} />}>
+          <h2>Pending live feed</h2>
+          <p>Weather API will adjust walking buffer once connected.</p>
+          <div className="actions">
+            <a href="https://www.weeronline.nl/Europa/Nederland/Almere/4058195" target="_blank">Almere</a>
+            <a href="https://www.weeronline.nl/Europa/Nederland/Utrecht/4058223" target="_blank">Utrecht</a>
+          </div>
+        </Card>
+
+        <Card title="Integration Roadmap" icon={<RefreshCcw size={18} />} wide>
+          <div className="integration-list">
+            <div><b>v3.1 Calendar</b><span>Google Calendar live roster</span></div>
+            <div><b>v3.2 Gmail</b><span>Actionable email center</span></div>
+            <div><b>v3.3 NS</b><span>Live train, platform, disruption engine</span></div>
+            <div><b>v3.4 Weather</b><span>Walking risk and buffer engine</span></div>
+            <div><b>v3.5 Analytics</b><span>Commute and roster performance</span></div>
+            <div><b>v4.0 Copilot</b><span>Voice and AI operations assistant</span></div>
+          </div>
+        </Card>
+
+        <Card title="AirOps Product Mode" icon={<Plane size={18} />}>
+          <p>This project can later evolve into your AirOps Intelligence concept.</p>
+          <small>It already models roster, risk, disruption, and commute control logic.</small>
+        </Card>
+      </section>
+    </main>
+  );
+}

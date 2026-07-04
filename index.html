@@ -1,0 +1,263 @@
+:root {
+  --bg: #0b1020;
+  --panel: rgba(17, 25, 54, .94);
+  --panel2: rgba(23, 32, 68, .95);
+  --text: #f5f7fb;
+  --muted: #aab4d4;
+  --line: #253056;
+  --green: #20d17d;
+  --amber: #ffb020;
+  --red: #ff5c5c;
+  --blue: #77a7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(119, 167, 255, .22), transparent 35%),
+    linear-gradient(135deg, #070a14, #121a35 55%, #0b1020);
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.app {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 18px 34px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--blue);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 56px);
+  line-height: .95;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.risk-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .05);
+  font-weight: 900;
+}
+
+.risk-pill.green,
+.status.green {
+  color: var(--green);
+}
+
+.status.amber {
+  color: var(--amber);
+}
+
+.status.red {
+  color: var(--red);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.card {
+  grid-column: span 3;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .24);
+}
+
+.card.wide {
+  grid-column: span 8;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dfe7ff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 850;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.card p {
+  margin: 7px 0;
+}
+
+small {
+  color: var(--muted);
+  line-height: 1.4;
+  display: block;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .035);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.timeline b {
+  font-weight: 950;
+}
+
+.timeline span {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions a,
+.inline-link,
+button,
+select {
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+
+label {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+input,
+select {
+  margin-top: 7px;
+  width: 100%;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
+
+.status {
+  font-weight: 950;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 1.2fr .8fr 1.7fr;
+  min-width: 720px;
+  border-bottom: 1px solid var(--line);
+}
+
+.row span,
+.row button {
+  padding: 10px;
+  text-align: left;
+}
+
+.row.head span {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: .07em;
+  font-weight: 850;
+}
+
+.code {
+  margin: 4px;
+  cursor: pointer;
+  text-align: center !important;
+}
+
+.integration-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.integration-list div {
+  border: 1px solid rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .035);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.integration-list span {
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card,
+  .card.wide {
+    grid-column: span 12;
+  }
+
+  .integration-list {
+    grid-template-columns: 1fr;
+  }
+}
